@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced HTML & CSS Test | IT SKILL DEV INSTITUTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">IT</div>
+    <div class="header-text">
+      <h1>Advanced HTML &amp; CSS Test</h1>
+      <p>Test your knowledge through concepts, code and practical scenarios</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="testForm">
+      <section class="card" id="studentInfo">
+        <div class="section-heading">
+          <div><span class="eyebrow">ASSESSMENT</span><h2>Student details</h2></div>
+          <span class="level">Intermediate</span>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="studentName">Full name</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="rollNo">Roll number</label>
+            <input type="text" id="rollNo" name="rollNo" placeholder="e.g. ITSD-2026-014" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field">
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+              <option value="">Select your course</option>
+              <option>Web Development</option>
+              <option>Graphic Designing</option>
+              <option>Python Programming</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="testDate">Test date</label>
+            <input type="text" id="testDate" readonly>
+          </div>
+          <div class="field">
+            <label for="totalMarks">Total marks</label>
+            <input type="text" id="totalMarks" value="200" readonly>
+          </div>
+        </div>
+        <div class="instructions">
+          <h3>Test instructions</h3>
+          <ul>
+            <li>40 multiple-choice questions; each question carries 5 marks.</li>
+            <li>Time allowed: 45 minutes. The test auto-submits when time ends.</li>
+            <li>Passing marks: 100 out of 200 (50%).</li>
+            <li>Choose one correct answer for every question.</li>
+            <li>Questions include HTML, CSS properties, code understanding and output scenarios.</li>
+          </ul>
+        </div>
+        <button type="button" id="startBtn" class="btn primary">Start test <span>→</span></button>
+      </section>
+
+      <section id="quizArea" hidden>
+        <div class="status-bar">
+          <span id="answeredCount">Answered: 0 / 40</span>
+          <span class="timer-wrap">TIME LEFT <strong id="timer">45:00</strong></span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="questions"></div>
+        <p id="formMessage" class="message" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn primary">Submit test</button>
+        </div>
+      </section>
+    </form>
+
+    <section id="result" class="card" hidden>
+      <span class="eyebrow">ASSESSMENT REPORT</span>
+      <h2>Your result</h2>
+      <table class="result-table">
+        <tbody>
+          <tr><th scope="row">Name</th><td id="rName"></td></tr>
+          <tr><th scope="row">Roll number</th><td id="rRoll"></td></tr>
+          <tr><th scope="row">Course</th><td id="rCourse"></td></tr>
+          <tr><th scope="row">Correct answers</th><td id="rCorrect"></td></tr>
+          <tr><th scope="row">Marks obtained</th><td id="rMarks"></td></tr>
+          <tr><th scope="row">Percentage</th><td id="rPercent"></td></tr>
+          <tr><th scope="row">Status</th><td id="rStatus"></td></tr>
+        </tbody>
+      </table>
+      <h3 class="review-heading">Answer review</h3>
+      <p class="review-note">Review the correct answers and explanations to identify topics that need more practice.</p>
+      <div id="review"></div>
+      <div class="actions">
+        <button type="button" id="printBtn" class="btn">Print result</button>
+        <button type="button" id="retakeBtn" class="btn primary">Retake test</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">IT SKILL DEV INSTITUTE <span>—</span> Learn Skills. Build Your Future.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
